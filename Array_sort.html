@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Playlist Sorter</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <style>
+        body{background-color: #f0f8ff;}
+        h1, h3{text-align: center; color: #2e8b57;}
+        .box{background-color: #ffffff;color:bisque;}
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+
+        <h1 class="mb-4">My Playlist Sorter</h1>
+        <p class="text-muted mb-4">Sort your music playlist with ease!</p>
+
+        <!--TOPIC 1 & 2: sort() and reverse() methods -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="card-title">Song Names</h3>
+                <button class="btn btn-primary mr-2" onclick="sortAZ()">Sort A-Z</button>
+                <button class="btn btn-secondary" onclick="sortZA()">Sort Z-A</button>
+                <div id="name result" class="mt-3 box p-3 rounded"></div>
+            </div>
+        </div>
+
+        <!--TOPIC 3: sort with compare function -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="card-title">Play Count</h3>
+                <button class="btn btn-primary mr-2" onclick="sortleast()"></button>Least played first
+                <button class="btn btn-secondary" onclick="sortmost()">Most played first</button>
+                <div id="count result" class="mt-3 box p-3 rounded"></div>
+            </div>
+        </div>
+
+        <!--TOPIC 4: map() method -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="card-title">Song Lengths</h3>
+                <button class="btn btn-primary" onclick="showLengths()">Show Lengths</button>
+                <div id="length result" class="mt-3 box p-3 rounded"></div>
+            </div>
+
+    </div>
+    <script>
+        var songs = ["Zoom", "Magic", "Coding", "Learn"];
+        var plays = [150, 300, 100, 200];
+
+        document.getElementById("name result").innerHTML = songs.join(", ");
+        document.getElementById("count result").innerHTML = plays.join(", ");
+        document.getElementById("label results").innerHTML = "Press the button above";
+
+        function sortAZ() {
+            songs.sort();
+            document.getElementById("name result").innerHTML = songs.join(", ");
+        }
+        function sortZA() {
+            songs.sort().reverse();
+            document.getElementById("name result").innerHTML = songs.join(", ");
+        }
+        function sortleast() {
+            plays.sort(function(a, b) { return a - b; });
+            document.getElementById("count result").innerHTML = plays.join(", ");
+        }
+        function sortmost() {
+            plays.sort(function(a, b) { return b - a; });
+            document.getElementById("count result").innerHTML = plays.join(", ");
+        }
+        function showLengths() {
+            var lengths = songs.map(function(song) {
+                return song.length;
+            });
+            document.getElementById("length result").innerHTML = lengths.join(", ");
+        }
+    </script>
+</body>
+
+</html>
