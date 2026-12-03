@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Magic Word Lab</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <style>
+        body{background-color: #f0f8ff;}
+        h1, h3{text-align: center; color: #2e8b57;}
+        .box{background-color: #ffffff;color:bisque;}
+    </style>
+</head>
+<body>
+    <div class="Container py-4">
+        <h1 class="mb-4">My Magic Word Lab</h1>
+        <p class="text-muted mb-4">Discover the magic of words!</p>
+
+        <!-- TOPIC 1: typeof -->
+         <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="card-title">What type is it?</h3>
+                <input type="text" id="wordInput" class="form-control mb-2" placeholder="Enter a word">
+                <button class="btn btn-primary" onclick="checkType()">Check Type</button>
+                <div id="type result" class="mt-3 box p-3 rounded"> Press the buttons to reveal the secret types
+                </div>
+            </div>
+        </div>
+
+        <!-- TOPIC 2: String() and Number() -->
+         <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="card-title">Convert to String or Number</h3>
+                <input type="text" id="convertInput" class="form-control mb-2" placeholder="Enter a value">
+                <button class="btn btn-primary mr-2" onclick="convertToString()">Convert to String</button>
+                <button class="btn btn-secondary" onclick="convertToNumber()">Convert to Number</button>
+                <div id="convert result" class="mt-3 box p-3 rounded"> Press the buttons to see the conversion
+                </div>
+            </div>
+        </div>
+
+        <!-- TOPIC 3: search() and replace() -->
+         <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="card-title">Search and Replace</h3>
+                <input type="text" id="searchInput" class="form-control mb-2" placeholder="Enter a string to search">
+                <input type="text" id="replaceInput" class="form-control mb-2" placeholder="Enter a string to replace with">
+                <button class="btn btn-primary" onclick="searchAndReplace()">Search and Replace</button>
+                <div id="search result" class="mt-3 box p-3 rounded"> Press the button to see the search and replace results
+                </div>
+            </div>
+        </div>
+`
+        <!-- TOPIC 4: try and catch-->
+         <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="card-title">Catch the mistake</h3>
+                <input id="tryInput" class="form-control mb-2" placeholder="Enter a number">
+                <button class="btn btn-primary" onclick="tryCatch()">Try and Catch</button>
+                <div id="try result" class="mt-3 box p-3 rounded"> Press the button to see if there is an error
+                </div> </div></div>
+            <script>
+                var sen = "The quick brown fox jumps over the lazy dog";
+                function checkType() {
+                    var word = document.getElementById("wordInput").value;
+                    var type = typeof word;
+                    document.getElementById("type result").innerHTML = "The type of '" + word + "' is: " + type;
+                }
+            </script>
