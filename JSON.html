@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My Delivery Tracker</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f0f8ff;
+                margin: 0;
+                padding: 20px;
+            }
+            h1{text-align: center;
+                color: #2e8b57;
+            }
+            button {
+                background-color: #4CAF50;
+                color: white;
+                border: none;
+                padding: 10px 20px;
+                cursor: pointer;
+            }
+            div {
+                margin-bottom: 20px;
+            }
+        </style>
+    </head>
+    <body>
+
+        <h1>My Delivery Tracker</h1>
+        <button onclick="saveOrder()">Save Order</button>
+        <button onclick="StartDelivery()">Start Delivery</button>
+
+        <div>JSON text: <span id="jsonText"></span></div>
+        <div>Loaded items: <span id="loadedItems"></span></div>
+        <div>Loaded Price: <span id="loadedPrice"></span></div>
+        <div>Status: <span id="status"></span></div>
+        <div>Result: <span id="result"></span></div>
+
+        <script>
+
+            //JSON - the order stored as a JavaScript object
+            let order = {
+                items: ["Apples", "Bananas", "Cherries"],
+                price: 15.75,
+                shop: "Fresh Fruits Market",
+            };
+
+            //JSON. stringify() and JSON.parse()
+            function saveOrder() {
+                let jsontext = JSON.stringify(order);
+                let loadedOrder = JSON.parse(jsontext);
+
+                document.getElementById("jsonText").innerHTML = jsontext;
+                document.getElementById("loadedItems").innerHTML = loadedOrder.items;
+                document.getElementById("loadedPrice").innerHTML = "$" + loadedOrder.price;
+            }
+
+            //delay() - waits mms milliseconds - do not change this
+            function delay(mms) {
+                return new Promise(function(resolve) {
+                    setTimeout(resolve, mms);
+                });
+            }
+
+            //async and await - track the delivery step by step
+            async function StartDelivery() {
+                document.getElementById("result").innerHTML = "";
+
+                //set timeout with a callback function - runs after 1 second
+                document.getElementById("status").innerHTML = "Order recieved";
+                setTimeout(function() {
+                    document.getElementById("status").innerHTML = "Order is being prepared";
+                }, 1000);
+
+                //await - pause for 3 seconds
+                await delay(3000);
+                document.getElementById("status").innerHTML = "Order is out for delivery";
+
+                //await - pause for 2 seconds
+                await delay(2000);
+                document.getElementById("result").innerHTML = "Order has been delivered";
+            }
+        </script>
+    </body>
+</html>
