@@ -1,0 +1,28 @@
+var choice = prompt("Welcome to Area Calculator! \n Please enter your choice. \n1.Area of Rectangle \n2.Area of Triangle \n3.Area of Circle \n4.Area of Parallelogram ");
+
+if (choice == "1") {
+    var l = prompt("Enter the length of the rectangle:");
+    var b = prompt("Enter the breath of the rectangle:");
+    var result = l * b;
+    alert("The area of the rectangle is: " + result);
+}
+
+if (choice == "2") {
+    var b = prompt("Enter the base of the triangle:");
+    var h = prompt("Enter the height of the triangle:");
+    var result = 0.5 * b * h;
+    alert("The area of the triangle is: " + result);
+}
+
+if (choice == "3") {
+    var r = prompt("Enter the radius of the circle:");
+    var result = 3.14 * r * r;
+    alert("The area of the circle is: " + result);
+}
+
+if (choice == "4") {
+    var cb = prompt("Enter the base of the parallelogram:");
+    var h = prompt("Enter the height of the parallelogram:");
+    var result = cb * h;
+    alert("The area of the parallelogram is: " + result);
+}
